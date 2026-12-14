@@ -26,7 +26,7 @@
           name = "sops-encrypted-check";
           description = "Ensure SOPS files are properly encrypted";
           language = "script";
-          files = "^secrets/sops/.*\.(yaml|yml|json)$";
+          files = "^secrets/sops/.*\\.(yaml|yml|json)$";
           entry = "${self'.packages.sops-enc-check}/bin/sops-enc-check";
         };
 
