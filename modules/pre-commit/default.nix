@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  imports = [inputs.git-hooks-nix.flakeModule];
+  imports = [(inputs.git-hooks-nix + "/flake-module.nix")];
 
   perSystem = {self', ...}: {
     pre-commit.settings = {
