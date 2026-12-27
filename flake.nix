@@ -2,7 +2,9 @@
   description = "vipulog's nix configuration secrets.";
 
   outputs = inputs @ {flake-parts, ...}: (
-    flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules)
+    flake-parts.lib.mkFlake {inherit inputs;} (
+      (inputs.import-tree.matchNot "/dev/.*") ./flake-parts
+    )
   );
 
   inputs = {
@@ -14,15 +16,5 @@
     };
 
     import-tree.url = "github:denful/import-tree";
-
-    git-hooks-nix = {
-      url = "github:cachix/git-hooks.nix";
-      flake = false;
-    };
-
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      flake = false;
-    };
   };
 }

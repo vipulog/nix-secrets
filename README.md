@@ -10,8 +10,7 @@ with `age` keys.
 
 The repository is organized into two main parts:
 
-- `modules/`: Nix flake modules for repository development (formatting, shells,
-  hooks).
+- `flake-parts/`: Nix flake modules.
 - `secrets/sops/`: Contains all encrypted secret files, organized by scope:
   - `shared.yaml`: Common to all machines and users.
   - `[user].yaml`: User-specific secrets (e.g., `tux.yaml`).
