@@ -9,6 +9,6 @@
 
   partitions.dev = {
     extraInputsFlake = ./dev;
-    module.imports = [./dev/flake-module.nix];
+    module = inputs.import-tree ./dev/flake-parts;
   };
 }
